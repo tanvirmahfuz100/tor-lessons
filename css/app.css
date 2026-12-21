@@ -15,8 +15,8 @@
 .offline-status { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 11px; }
 .offline-status i { width: 7px; height: 7px; background: #708263; border-radius: 50%; }
 .offline-status.is-offline i { background: var(--muted); }
-.icon-button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 17px; cursor: pointer; }
-.icon-button:hover { background: var(--paper); }
+.icon-button { width: 40px; height: 40px; border: 1.5px solid var(--ink); background: var(--paper); font-size: 20px; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+.icon-button:active,.button:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
 .desk { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 68px; padding: 44px 0 64px; }
 .rail { min-width: 0; min-height: calc(100vh - 194px); display: flex; flex-direction: column; padding: 4px 24px 0 0; border-right: 1px solid var(--line); }
 .rail-heading { display: flex; align-items: center; justify-content: space-between; }
@@ -61,16 +61,11 @@
 .pathway-head p:not(.eyebrow) { max-width: 580px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .pathway-meta { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 15px; }
 .meta-chip { padding: 4px 8px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-size: 10px; }
-.button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--ink); font-size: 12px; font-weight: 650; text-decoration: none; cursor: pointer; }
-.button:hover { background: var(--paper); }
-.button-accent { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-.button-accent:hover { background: var(--yellow-deep); }
-.button-yellow { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
-.button-yellow:hover { background: var(--yellow-deep); }
+.button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 12px; font-weight: 750; text-decoration: none; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+.button-accent,.button-yellow { background: var(--yellow); color: var(--ink); }
 .button-paper { background: var(--paper); color: var(--ink); }
-.button-dark { border-color: var(--ink); background: var(--ink); color: var(--ground); }
-.button-dark:hover { opacity: .88; background: var(--ink); }
-.button-small { min-height: 33px; padding: 0 10px; font-size: 11px; }
+.button-dark { background: var(--ink); color: var(--ground); }
+.button-small { min-height: 34px; padding: 0 10px; font-size: 11px; }
 .section-label { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 13px; }
 .section-label h3 { margin: 0; font: 600 18px var(--serif); }
 .section-label span { color: var(--muted); font-size: 11px; }
@@ -158,7 +153,6 @@ button:focus-visible,input:focus-visible,a:focus-visible { outline: 2px solid va
   .top-actions { gap: 9px; }
   .offline-status { gap: 0; font-size: 0; }
   .offline-status i { width: 8px; height: 8px; }
-  .icon-button { width: 32px; height: 32px; }
   .desk { display: flex; flex-direction: column; gap: 20px; padding: 23px 0 36px; }
   .rail { min-height: 0; padding: 0; border: 0; }
   .search-wrap { margin: 15px 0 9px; }
