@@ -8,6 +8,6 @@
   "background_color": "#F3F0E8",
   "theme_color": "#F3F0E8",
   "icons": [
-    { "src": "./assets/tor.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
+    { "src": "./tor.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" }
   ]
 }

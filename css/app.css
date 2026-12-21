@@ -2,7 +2,7 @@
 .app-shell { max-width: var(--max-width); min-height: 100vh; margin: auto; padding: 0 48px; }
 .topbar { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; gap: 13px; align-items: center; color: inherit; text-decoration: none; }
-.brand img { width: 38px; height: 38px; border-radius: 50%; }
+.brand img { width: 48px; height: 48px; object-fit: contain; }
 .brand-copy { display: grid; gap: 2px; }
 .brand-copy strong { font: 700 12px var(--sans); letter-spacing: .11em; }
 .brand-copy small,.eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .12em; }
@@ -150,7 +150,7 @@ button:focus-visible,input:focus-visible,a:focus-visible { outline: 2px solid va
   .app-shell { padding: 0 17px; }
   .topbar { min-height: 68px; gap: 13px; }
   .brand { gap: 8px; }
-  .brand img { width: 32px; height: 32px; }
+  .brand img { width: 40px; height: 40px; }
   .brand-copy strong { font-size: 9px; }
   .brand-copy small { font-size: 7px; }
   .primary-nav { gap: 13px; }

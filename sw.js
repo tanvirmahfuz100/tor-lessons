@@ -1,4 +1,4 @@
-const CACHE_NAME = "tor-shell-v6";
+const CACHE_NAME = "tor-shell-v7";
 const DOWNLOAD_CACHE = "tor-downloads-v1";
 const SHELL = [
   "./",
@@ -12,7 +12,7 @@ const SHELL = [
   "./js/importer.js",
   "./js/exporter.js",
   "./data/index.json",
-  "./assets/tor.png"
+  "./tor.png"
 ];
 
 self.addEventListener("install", event => {
