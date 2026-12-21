@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F5F3EE">
+  <meta name="theme-color" content="#F3F0E8">
   <meta name="description" content="An offline-first Theory of Readability learning studio.">
   <link rel="icon" href="./assets/tor.png" type="image/png">
   <link rel="manifest" href="./manifest.json">
@@ -12,13 +12,17 @@
   <title>TOR — Theory of Readability</title>
 </head>
 <body>
-  <a class="skip-link" href="#study-stage">Skip to study stage</a>
-  <div class="app-shell">
+  <a class="skip-link" href="#study-stage">Skip to main content</a>
+  <div class="app-shell" id="app-shell" data-view="home">
     <header class="topbar">
-      <a class="brand" href="./" aria-label="Theory of Readability home">
+      <a class="brand" href="#/home" aria-label="Theory of Readability home">
         <img src="./assets/tor.png" alt="" width="42" height="42">
         <span class="brand-copy"><strong>THEORY OF READABILITY</strong><small>FIELD NOTES FOR THE CURIOUS</small></span>
       </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/library" data-route="library">Library</a>
+      </nav>
       <div class="top-actions">
         <span class="offline-status" id="offline-status"><i aria-hidden="true"></i> <span>Online</span></span>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode">◐</button>
@@ -27,8 +31,7 @@
     <main class="desk">
       <aside class="rail" aria-label="Learning pathways">
         <div class="rail-heading">
-          <div><p class="eyebrow">YOUR LIBRARY</p><h1>Pathways</h1></div>
-          <button class="square-button" id="add-deck" type="button" aria-label="Import a deck">+</button>
+          <div><p class="eyebrow">THE COLLECTION</p><h1>Pathways</h1></div>
         </div>
         <label class="search-wrap"><span class="sr-only">Search subjects and cards</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a subject or idea…" autocomplete="off"></label>
         <nav id="subject-list" class="subject-list" aria-label="Subjects"></nav>

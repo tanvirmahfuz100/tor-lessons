@@ -14,7 +14,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "
 const pref = (key, fallback = "") => localStorage.getItem(`tor-${key}`) ?? fallback;
 
 const state = {
-  packs: [], activePack: null, chapter: null, mode: "pathway", cardIndex: 0,
+  packs: [], activePack: null, chapter: null, view: "home", mode: "pathway", cardIndex: 0,
   lessonStep: 0, flipped: false, answered: false, answerIndex: null,
   reviewedIds: new Set(), progress: [], activity: [], notes: [], search: "",
   dueOnly: false, largeText: pref("large-text") === "true", unavailablePacks: [],
@@ -97,13 +97,46 @@ function renderSubjects() {
 }
 
 function setPack(pack) {
-  state.activePack = pack;
-  state.chapter = null;
-  state.mode = "pathway";
-  state.dueOnly = false;
-  state.cardIndex = 0;
+  if (!pack) return;
+  const route = `#/library/${encodeURIComponent(pack.id)}`;
+  if (location.hash === route) applyRoute();
+  else location.hash = route;
+}
+
+function applyRoute() {
+  const segments = location.hash.slice(1).split("/").filter(Boolean);
+  state.view = segments[0] === "library" ? "library" : "home";
+  if (state.match) clearInterval(state.matchTimer);
+  state.match = null;
+  if (state.view === "library") {
+    let packId = segments[1];
+    try { packId = packId ? decodeURIComponent(packId) : ""; }
+    catch { packId = ""; }
+    const defaultPack = state.packs.find(pack => pack.id === "economics") || state.packs[0] || null;
+    state.activePack = packId
+      ? state.packs.find(pack => pack.id === packId) || defaultPack
+      : state.activePack || defaultPack;
+    state.chapter = null;
+    state.mode = "pathway";
+    state.dueOnly = false;
+  }
+  document.querySelector("#app-shell").dataset.view = state.view;
+  document.querySelectorAll("[data-route]").forEach(link => {
+    if (link.dataset.route === state.view) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   renderSubjects();
   render();
+}
+
+function renderHome() {
+  const featured = state.packs.find(pack => pack.id === "economics") || state.packs[0];
+  if (!featured) {
+    root.innerHTML = `<section class="home-intro"><p class="eyebrow">A PRACTICE IN ATTENTION</p><h2>Make room for what matters.</h2><p>Short readings, grounded in their sources, give good ideas room to stay with you.</p></section><div class="empty-state"><h3>Your library begins here.</h3><p>Import a learning pack to start building your collection.</p><button class="button button-accent" data-action="import-deck" type="button">Import a deck</button></div>`;
+    return;
+  }
+  const tileCount = featured.chapters.reduce((sum, chapter) => sum + chapter.cards.length, 0);
+  root.innerHTML = `<section class="home-intro"><p class="eyebrow">A PRACTICE IN ATTENTION</p><h2>Make room for what matters.</h2><p>Short readings, grounded in their sources, give good ideas room to stay with you.</p></section><article class="home-feature"><div><p class="eyebrow">A PLACE TO BEGIN</p><h3>${escapeHTML(featured.title)}</h3><p>${escapeHTML(featured.description || "A pathway for ideas worth keeping.")}</p><span class="home-feature-meta">${featured.chapters.length} chapters <span aria-hidden="true">·</span> ${tileCount} readings</span></div><a class="button button-accent" href="#/library/${encodeURIComponent(featured.id)}">Open pathway <span aria-hidden="true">→</span></a></article>`;
 }
 
 function citationLine(citation) {
@@ -169,7 +202,7 @@ function renderLesson() {
     root.innerHTML = `${studyHeader()}<article class="study-card yellow-card">${cardProgress(card)}<span class="card-kicker">THE HOOK</span><h3>${escapeHTML(card.hook)}</h3><p>Start with the question this idea asks you to notice.</p></article><div class="study-controls"><button class="button button-dark" data-action="lesson-next" type="button">Read the idea →</button>${sourceButton(card)}</div>`;
   } else if (state.lessonStep === 1) {
     const note = state.notes.find(item => item.id === card.id)?.text || "";
-    root.innerHTML = `${studyHeader()}<article class="study-card ${state.largeText ? "large-copy" : ""}">${cardProgress(card)}<span class="card-kicker">MICRO-READING</span><h3>${escapeHTML(card.hook)}</h3><p class="body-copy">${escapeHTML(card.body)}</p><cite>${escapeHTML(citationLine(card.citation))}</cite><div class="study-controls"><button class="button button-paper button-small" data-action="text-size" type="button">AA ${state.largeText ? "A−" : "A+"}</button>${"speechSynthesis" in window ? `<button class="button button-paper button-small" data-action="speak" type="button">Read aloud</button>` : ""}${sourceButton(card)}</div></article><label class="eyebrow" for="card-note">YOUR NOTE</label><textarea id="card-note" rows="2" class="note-field" placeholder="A thought to keep with this tile…">${escapeHTML(note)}</textarea><div class="study-controls"><button class="button button-paper" data-action="save-note" data-card="${escapeHTML(card.id)}" type="button">Save note</button><button class="button button-yellow" data-action="lesson-next" type="button">Check your recall →</button></div>`;
+    root.innerHTML = `${studyHeader()}<article class="study-card ${state.largeText ? "large-copy" : ""}">${cardProgress(card)}<span class="card-kicker">MICRO-READING</span><h3>${escapeHTML(card.hook)}</h3><p class="body-copy">${escapeHTML(card.body)}</p><cite>${escapeHTML(citationLine(card.citation))}</cite><div class="study-controls"><button class="button button-paper button-small" data-action="text-size" type="button">AA ${state.largeText ? "A−" : "A+"}</button>${sourceButton(card)}</div></article><label class="eyebrow" for="card-note">YOUR NOTE</label><textarea id="card-note" rows="2" class="note-field" placeholder="A thought to keep with this tile…">${escapeHTML(note)}</textarea><div class="study-controls"><button class="button button-paper" data-action="save-note" data-card="${escapeHTML(card.id)}" type="button">Save note</button><button class="button button-accent" data-action="lesson-next" type="button">Check your recall →</button></div>`;
   } else {
     root.innerHTML = `${studyHeader()}<div class="section-label"><h3>${escapeHTML(card.question)}</h3><span>Choose an answer</span></div><div class="option-list">${card.options.map((option, index) => `<button class="answer-option ${state.answered && index === card.answerIndex ? "correct" : ""} ${state.answered && index === state.answerIndex && index !== card.answerIndex ? "wrong" : ""}" data-action="answer" data-answer="${index}" type="button" ${state.answered ? "disabled" : ""}>${escapeHTML(option)}</button>`).join("")}</div>${state.answered ? `<div class="feedback ${state.answerIndex === card.answerIndex ? "" : "wrong"}">${escapeHTML(card.explanation)}<div class="confidence-row"><span>How did it feel?</span><button class="button button-paper button-small" data-action="confidence" data-confidence="guess" type="button">Guessing</button><button class="button button-yellow button-small" data-action="confidence" data-confidence="sure" type="button">Sure</button></div></div>` : `<div class="study-controls"><button class="button button-paper" data-action="dont-know" type="button">I don't know</button>${sourceButton(card)}</div>`}`;
   }
@@ -219,7 +252,8 @@ function renderMatch() {
 
 function render() {
   updateStreak();
-  if (state.mode === "pathway") renderPathway();
+  if (state.view === "home") renderHome();
+  else if (state.mode === "pathway") renderPathway();
   else if (state.mode === "lesson") renderLesson();
   else if (state.mode === "flashcards") renderFlashcards();
   else if (state.mode === "quiz") renderQuiz();
@@ -286,9 +320,8 @@ async function loadPacks() {
   const builtIn = packResults.filter(Boolean);
   const userDecks = await getAll("decks");
   state.packs = [...builtIn, ...userDecks];
-  if (!state.activePack) state.activePack = state.packs.find(pack => pack.id === "economics") || state.packs[0] || null;
-  renderSubjects();
-  render();
+  if (!location.hash) history.replaceState(null, "", `${location.pathname}${location.search}#/home`);
+  applyRoute();
   if (state.unavailablePacks.length) {
     root.insertAdjacentHTML("afterbegin", `<div class="feedback" role="status">Not saved for offline study: ${state.unavailablePacks.map(escapeHTML).join(", ")}. Reconnect and download these pathways to keep them available offline.</div>`);
   }
@@ -380,10 +413,6 @@ root.addEventListener("click", async event => {
       state.lessonStep += 1; state.answered = false; render();
     } else if (action === "text-size") {
       state.largeText = !state.largeText; localStorage.setItem("tor-large-text", String(state.largeText)); render();
-    } else if (action === "speak") {
-      const card = currentCard();
-      speechSynthesis.cancel();
-      speechSynthesis.speak(new SpeechSynthesisUtterance(`${card.hook}. ${card.body}`));
     } else if (action === "save-note") {
       const id = target.dataset.card, text = $("#card-note").value;
       if (text.trim()) await put("notes", { id, text, updatedAt: Date.now() });
@@ -486,7 +515,6 @@ $("#search").addEventListener("input", event => {
 });
 $("#review-queue").addEventListener("click", () => { state.mode = "pathway"; state.chapter = null; state.dueOnly = true; render(); });
 $("#show-stats").addEventListener("click", () => { state.mode = "stats"; state.dueOnly = false; render(); });
-$("#add-deck").addEventListener("click", () => $("#deck-file").click());
 $("#import-deck").addEventListener("click", () => $("#deck-file").click());
 $("#deck-file").addEventListener("change", event => {
   const file = event.target.files?.[0];
@@ -516,9 +544,11 @@ $("#theme-toggle").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
   document.documentElement.dataset.theme = next;
   localStorage.setItem("tor-theme", next);
-  document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#0E0E0E" : "#F5F3EE";
+  document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#191D19" : "#F3F0E8";
   $("#theme-toggle").setAttribute("aria-label", `Switch to ${next === "light" ? "dark" : "light"} mode`);
 });
+
+window.addEventListener("hashchange", applyRoute);
 
 document.addEventListener("keydown", event => {
   if ((event.target instanceof Element && event.target.matches("input,textarea,button")) || sourceDialog.open || importDialog.open) return;
@@ -555,7 +585,7 @@ if ("serviceWorker" in navigator) {
 async function init() {
   const theme = pref("theme", "light");
   document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0E0E0E" : "#F5F3EE";
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#191D19" : "#F3F0E8";
   $("#theme-toggle").setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
   setOffline(!navigator.onLine);
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
