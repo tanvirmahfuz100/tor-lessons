@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  --ground: #F5F3EE;
+  --paper: #FFFDF7;
+  --card: #FFFDF7;
+  --ink: #1A1A1A;
+  --muted: #65625B;
+  --line: #1A1A1A;
+  --yellow: #FFD400;
+  --yellow-deep: #F5C32C;
+  --red: #E3120B;
+  --soft-line: #D7D3C9;
+  --serif: "Denton Test", Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow-lg: 8px 8px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0E0E0E;
+  --paper: #1A1A1A;
+  --card: #1A1A1A;
+  --ink: #F5F3EE;
+  --muted: #B5B1A8;
+  --line: #F5F3EE;
+  --yellow: #FFD400;
+  --yellow-deep: #F5C32C;
+  --red: #E3120B;
+  --soft-line: #484640;
+  --shadow-lg: 8px 8px 0 #000;
+  --shadow-md: 6px 6px 0 #000;
+  --shadow-sm: 4px 4px 0 #000;
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--ground); font-family: var(--sans); }
+button, input, select { font: inherit; }
+button { color: inherit; }

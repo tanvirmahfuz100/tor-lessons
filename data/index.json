@@ -1,0 +1,8 @@
+{
+  "packs": [
+    { "id": "economics", "title": "Economics", "subject": "Economics", "path": "./data/packs/economics.json" },
+    { "id": "english-grammar", "title": "English Grammar", "subject": "English Grammar", "path": "./data/packs/english-grammar.json" },
+    { "id": "psychology", "title": "Psychology", "subject": "Psychology", "path": "./data/packs/psychology.json" }
+  ],
+  "subjects": ["English Grammar", "Science", "Math", "Vocabulary", "Economics", "Psychology"]
+}

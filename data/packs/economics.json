@@ -1,0 +1,50 @@
+{
+  "id": "economics",
+  "title": "Economics",
+  "subject": "Economics",
+  "description": "Trade, value, and the institutions that shape everyday life.",
+  "chapters": [
+    {
+      "id": "division-of-labour",
+      "title": "The division of labour",
+      "cards": [
+        {
+          "id": "econ-division-pin",
+          "hook": "A pin factory, seen closely",
+          "body": "Adam Smith opens with a small object: the pin. When each worker performs a distinct operation, coordinated production can yield far more pins than one worker making each pin alone.",
+          "question": "What is Smith's opening example used to show?",
+          "options": ["Specialization can raise output", "Markets eliminate every kind of work", "Workers need no coordination", "Machines create value without labor"],
+          "answerIndex": 0,
+          "explanation": "The pin factory illustrates how dividing production into specialized tasks can increase productivity.",
+          "citation": { "title": "An Inquiry into the Nature and Causes of the Wealth of Nations", "author": "Adam Smith", "year": 1776, "section": "Book I, Chapter I, Of the Division of Labour", "page": "Book I, Chapter I" }
+        },
+        {
+          "id": "econ-market-extent",
+          "hook": "The market sets a limit",
+          "body": "Smith argues that the division of labour is limited by the extent of the market: specialization is sustainable when enough buyers and exchange opportunities exist for its output.",
+          "question": "In Smith's account, what limits how far work can be divided?",
+          "options": ["The extent of the market", "The number of tools in a workshop", "A fixed number of occupations", "The age of the producer"],
+          "answerIndex": 0,
+          "explanation": "A wider market can support more specialized work because producers can find buyers for narrower outputs.",
+          "citation": { "title": "An Inquiry into the Nature and Causes of the Wealth of Nations", "author": "Adam Smith", "year": 1776, "section": "Book I, Chapter III, That the Division of Labour is Limited by the Extent of the Market", "page": "Book I, Chapter III" }
+        }
+      ]
+    },
+    {
+      "id": "exchange-and-value",
+      "title": "Exchange and value",
+      "cards": [
+        {
+          "id": "econ-barter",
+          "hook": "Why trade begins with persuasion",
+          "body": "Smith describes a person's ability to exchange as the source of specialization. People address others' interests and offer an exchange, rather than relying solely on benevolence.",
+          "question": "How does Smith describe the ordinary basis of exchange?",
+          "options": ["Appealing to another person's advantage", "Depending only on generosity", "Avoiding specialization", "Trading without agreement"],
+          "answerIndex": 0,
+          "explanation": "Smith's familiar butcher, brewer, and baker passage says exchange appeals to their self-interest, not that kindness is absent from human life.",
+          "citation": { "title": "An Inquiry into the Nature and Causes of the Wealth of Nations", "author": "Adam Smith", "year": 1776, "section": "Book I, Chapter II, Of the Principle which gives Occasion to the Division of Labour", "page": "Book I, Chapter II" }
+        }
+      ]
+    }
+  ]
+}

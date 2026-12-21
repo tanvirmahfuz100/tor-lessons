@@ -1,0 +1,50 @@
+{
+  "id": "psychology",
+  "title": "Psychology",
+  "subject": "Psychology",
+  "description": "Attention, habit, and the processes that shape experience.",
+  "chapters": [
+    {
+      "id": "stream-of-thought",
+      "title": "The stream of thought",
+      "cards": [
+        {
+          "id": "psych-thought-stream",
+          "hook": "Thought is not a row of beads",
+          "body": "William James describes thought as personal and continually changing. His image of a stream emphasizes continuity: moments of thought are distinguishable, but conscious experience is not simply a pile of disconnected pieces.",
+          "question": "What does James's stream metaphor emphasize?",
+          "options": ["The continuity and changing character of thought", "That all people share one identical thought", "That thought occurs only in sleep", "That experience is made of fixed units"],
+          "answerIndex": 0,
+          "explanation": "James uses the stream to describe the flow and continuity of individual consciousness.",
+          "citation": { "title": "The Principles of Psychology", "author": "William James", "year": 1890, "section": "Chapter IX, The Stream of Thought", "page": "Vol. I, Chapter IX" }
+        },
+        {
+          "id": "psych-personal-consciousness",
+          "hook": "Thought belongs to someone",
+          "body": "James begins his chapter on thought by noting that each thought tends to be part of a personal consciousness. The claim directs attention to the first-person character of experience.",
+          "question": "Which feature of thought does James foreground?",
+          "options": ["Its relation to a personal consciousness", "Its independence from any observer", "Its identical form in every mind", "Its existence only as language"],
+          "answerIndex": 0,
+          "explanation": "James's first characteristic of thought is that it tends to form part of a personal consciousness.",
+          "citation": { "title": "The Principles of Psychology", "author": "William James", "year": 1890, "section": "Chapter IX, The Stream of Thought", "page": "Vol. I, Chapter IX" }
+        }
+      ]
+    },
+    {
+      "id": "habit",
+      "title": "Habit and action",
+      "cards": [
+        {
+          "id": "psych-habit-plasticity",
+          "hook": "Practice leaves a pathway",
+          "body": "James presents habit as a product of plasticity: repeated activity can make a pathway through which similar actions proceed more readily. Habit can conserve effort, but it can also make conduct less flexible.",
+          "question": "What role does repetition play in James's account of habit?",
+          "options": ["It helps establish pathways for later action", "It removes the possibility of change", "It affects only conscious memory", "It makes every action equally difficult"],
+          "answerIndex": 0,
+          "explanation": "In James's account, repeated action shapes nervous pathways and can make subsequent performance easier.",
+          "citation": { "title": "The Principles of Psychology", "author": "William James", "year": 1890, "section": "Chapter IV, Habit", "page": "Vol. I, Chapter IV" }
+        }
+      ]
+    }
+  ]
+}

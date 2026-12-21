@@ -1,0 +1,50 @@
+{
+  "id": "english-grammar",
+  "title": "English Grammar",
+  "subject": "English Grammar",
+  "description": "A close look at clauses, sentences, and how meaning takes shape.",
+  "chapters": [
+    {
+      "id": "sentences-and-clauses",
+      "title": "Sentences and clauses",
+      "cards": [
+        {
+          "id": "grammar-clause",
+          "hook": "A clause has a center",
+          "body": "A clause contains a subject and a predicate. A main clause can stand as a sentence; a subordinate clause depends on another clause for its role in the larger sentence.",
+          "question": "Which description best identifies a clause?",
+          "options": ["A group built around a subject and predicate", "Any group of three or more words", "A phrase that must rhyme", "A sentence without a verb"],
+          "answerIndex": 0,
+          "explanation": "The subject–predicate relationship is central to a clause; clauses can be independent or dependent.",
+          "citation": { "title": "The Cambridge Grammar of the English Language", "author": "Rodney Huddleston and Geoffrey K. Pullum", "year": 2002, "section": "Chapter 2, §1.1, The structure of clauses", "page": "p. 43" }
+        },
+        {
+          "id": "grammar-subordinate",
+          "hook": "Some clauses lean on others",
+          "body": "A subordinate clause functions within a larger construction rather than standing independently as a complete sentence in that context. Its function may resemble that of a noun, adjective, or adverb.",
+          "question": "What distinguishes a subordinate clause in a sentence?",
+          "options": ["It depends on a larger construction", "It always appears first", "It has no subject", "It must be enclosed in parentheses"],
+          "answerIndex": 0,
+          "explanation": "Subordination describes a clause's structural dependence, not simply its position or punctuation.",
+          "citation": { "title": "The Cambridge Grammar of the English Language", "author": "Rodney Huddleston and Geoffrey K. Pullum", "year": 2002, "section": "Chapter 2, §1.2, Main and subordinate clauses", "page": "pp. 44–45" }
+        }
+      ]
+    },
+    {
+      "id": "words-and-phrases",
+      "title": "Words and phrases",
+      "cards": [
+        {
+          "id": "grammar-phrase-head",
+          "hook": "The head gives a phrase its name",
+          "body": "In a phrase, the head is the central word that determines the phrase's type and many of its grammatical properties. In a noun phrase such as “the old house,” house is the head.",
+          "question": "What is the head of “the old house”?",
+          "options": ["house", "the", "old", "the old"],
+          "answerIndex": 0,
+          "explanation": "The noun house is the phrase's central element, so the whole phrase is a noun phrase.",
+          "citation": { "title": "The Cambridge Grammar of the English Language", "author": "Rodney Huddleston and Geoffrey K. Pullum", "year": 2002, "section": "Chapter 2, §2.1, Heads and dependents", "page": "pp. 62–63" }
+        }
+      ]
+    }
+  ]
+}
