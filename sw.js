@@ -1,4 +1,4 @@
-const CACHE_NAME = "tor-shell-v8";
+const CACHE_NAME = "tor-shell-v9";
 const DOWNLOAD_CACHE = "tor-downloads-v1";
 const SHELL = [
   "./",
@@ -6,7 +6,9 @@ const SHELL = [
   "./manifest.json",
   "./css/tokens.css",
   "./css/app.css",
+  "./css/mobile.css",
   "./js/app.js",
+  "./js/mobile.js",
   "./js/db.js",
   "./js/srs.js",
   "./js/importer.js",
