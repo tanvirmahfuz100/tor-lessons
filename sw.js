@@ -1,4 +1,4 @@
-const CACHE_NAME = "tor-shell-v7";
+const CACHE_NAME = "tor-shell-v8";
 const DOWNLOAD_CACHE = "tor-downloads-v1";
 const SHELL = [
   "./",

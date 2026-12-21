@@ -544,7 +544,7 @@ $("#theme-toggle").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
   document.documentElement.dataset.theme = next;
   localStorage.setItem("tor-theme", next);
-  document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#191D19" : "#F3F0E8";
+  document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#0E0E0E" : "#F5F3EE";
   $("#theme-toggle").setAttribute("aria-label", `Switch to ${next === "light" ? "dark" : "light"} mode`);
 });
 
@@ -585,7 +585,7 @@ if ("serviceWorker" in navigator) {
 async function init() {
   const theme = pref("theme", "light");
   document.documentElement.dataset.theme = theme === "dark" ? "dark" : "light";
-  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#191D19" : "#F3F0E8";
+  document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0E0E0E" : "#F5F3EE";
   $("#theme-toggle").setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} mode`);
   setOffline(!navigator.onLine);
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
